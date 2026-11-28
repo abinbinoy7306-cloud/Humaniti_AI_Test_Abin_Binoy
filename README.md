@@ -1,6 +1,6 @@
 # Humaniti AI — Class Quality Assessor
 
-Class quality assessor is an local Gradio prototype. It accepts an uploaded class recording or a direct HTTP(S) video URL, extracts audio and representative frames, measures speech activity and audio level, optionally transcribes speech with Faster-Whisper, optionally reads slide text with EasyOCR, and returns an inspectable Poor/Average/Good/Excellent classification.
+Class quality assessor is an local Gradio prototype app. It accepts an uploaded class recording or a direct HTTP(S) video URL, extracts audio and representative frames, measures speech activity and audio level, optionally transcribes speech with Faster-Whisper, optionally reads slide text with EasyOCR, and returns an inspectable Poor/Average/Good/Excellent classification.
 
 ## Run
 
