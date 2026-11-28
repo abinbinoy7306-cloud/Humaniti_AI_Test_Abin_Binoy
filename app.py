@@ -569,7 +569,9 @@ if __name__ == "__main__":
     demo, css = build_demo()
     demo.launch(
         css=css,
-        server_name="0.0.0.0",
+        # Hugging Face needs all interfaces; local Windows runs are clearer
+        # when Gradio reports the browser address directly.
+        server_name="0.0.0.0" if os.getenv("SPACE_ID") else "127.0.0.1",
         server_port=int(os.getenv("PORT", "7860")),
         show_error=True,
     )
