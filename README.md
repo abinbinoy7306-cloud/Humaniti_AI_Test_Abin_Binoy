@@ -48,6 +48,8 @@ OLLAMA_API_KEY=your-secret-key
 
 Do not put the API key in GitHub or `README.md`. A Hugging Face Space cannot access Ollama running only on your local computer; the endpoint must be reachable from the Space. If `OLLAMA_HOST` is omitted on Hugging Face and `OLLAMA_API_KEY` is present, the app automatically uses `https://ollama.com`. The Space downloads the speech, OCR, and facial-expression models during startup before enabling analysis.
 
+`llama3.2` must be installed on the configured Ollama server. Ollama Cloud may expose a different set of cloud models, so keep `OLLAMA_MODEL=llama3.2` only when using a reachable self-hosted Ollama endpoint with that model; otherwise choose an available cloud model in the Space secret.
+
 At startup, the app verifies FFmpeg, Faster-Whisper, EasyOCR, the facial-expression model, Ollama, and Llama 3.2. It refuses to analyze a recording until all prerequisites and model downloads are ready. Llama 3.2 makes the Poor/Average/Good/Excellent judgment and separately reports teacher tone, mood cues, responsiveness, and children's visible expression cues. Facial expressions are only weak evidence of mood; the app reports uncertainty and must not be treated as a reliable assessment of a child's internal emotional state.
 
 For speed, recordings longer than `MAX_TRANSCRIPTION_SECONDS` are transcribed from representative start, middle, and end samples. The full recording is still used for duration, audio-level, and sampled-frame measurements. Adjust `MAX_TRANSCRIPTION_SECONDS` and `TRANSCRIPTION_CHUNK_SECONDS` in `.env` if needed.

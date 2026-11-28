@@ -299,7 +299,14 @@ def preflight() -> tuple[bool, list[str]]:
             models = json.loads(response.read().decode()).get("models", [])
         model_name = os.getenv("OLLAMA_MODEL", "llama3.2")
         if not any(str(model.get("name", "")).split(":")[0] == model_name.split(":")[0] for model in models):
-            errors.append(f"Ollama model '{model_name}' is not installed. Run: ollama pull {model_name}")
+            if host == "https://ollama.com":
+                errors.append(
+                    f"Ollama Cloud does not provide '{model_name}' for this account. "
+                    "Use a reachable Ollama server where the model is installed, or set "
+                    "OLLAMA_MODEL to a model listed by Ollama Cloud."
+                )
+            else:
+                errors.append(f"Ollama model '{model_name}' is not installed. Run: ollama pull {model_name}")
     except Exception as exc:
         errors.append(f"Ollama is not ready at {host}: {exc}")
     RUNTIME.update({"ready": not errors, "errors": errors, "whisper_model": whisper_model, "ocr_reader": ocr_reader, "emotion_model": emotion_model})
