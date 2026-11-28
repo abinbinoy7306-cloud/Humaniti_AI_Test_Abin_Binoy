@@ -55,10 +55,9 @@ RUNTIME: dict[str, Any] = {"ready": False, "errors": [], "whisper_model": None, 
 def ollama_host() -> str:
     """Choose a reachable Ollama endpoint for local and Hugging Face runs."""
     configured = os.getenv("OLLAMA_HOST", "").strip()
-    api_key = os.getenv("OLLAMA_API_KEY", "").strip()
     on_huggingface = bool(os.getenv("SPACE_ID"))
     local_hosts = {"", "http://127.0.0.1:11434", "http://localhost:11434"}
-    if on_huggingface and api_key and configured.rstrip("/") in local_hosts:
+    if on_huggingface and configured.rstrip("/") in local_hosts:
         return "https://ollama.com"
     return (configured or "http://127.0.0.1:11434").rstrip("/")
 
