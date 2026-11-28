@@ -21,6 +21,17 @@ import wave
 from pathlib import Path
 from typing import Any
 
+# Hugging Face ZeroGPU requires at least one function bound to a Gradio event
+# to carry @spaces.GPU. The decorator is harmless outside ZeroGPU, so keep a
+# local fallback for Windows/CPU development.
+try:
+    import spaces
+
+    GPU_HANDLER = spaces.GPU(duration=120)
+except ImportError:
+    def GPU_HANDLER(function):
+        return function
+
 import numpy as np
 
 try:
@@ -485,6 +496,7 @@ def assess(video_path: str | None, video_url: str | None):
         return f"## {label} — {points}/100\n\n{report}", details, transcript
 
 
+@GPU_HANDLER
 def assess_ui(video_path: str | None, video_url: str | None):
     """UI adapter: keep transcript internal and expose only answer/evidence."""
     answer, details, _ = assess(video_path, video_url)
