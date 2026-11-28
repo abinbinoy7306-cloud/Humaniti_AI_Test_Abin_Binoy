@@ -41,12 +41,12 @@ The app reads Ollama settings from `.env`: `OLLAMA_HOST`, `OLLAMA_MODEL`, and op
 This repository includes `packages.txt` for FFmpeg and the Gradio Space metadata above. In the Space Settings → Variables and secrets, add:
 
 ```text
-OLLAMA_HOST=https://your-public-ollama-compatible-endpoint
+OLLAMA_HOST=https://ollama.com
 OLLAMA_MODEL=llama3.2
 OLLAMA_API_KEY=your-secret-key
 ```
 
-Do not put the API key in GitHub or `README.md`. A Hugging Face Space cannot access Ollama running only on your local computer; the endpoint must be reachable from the Space. The Space downloads the speech, OCR, and facial-expression models during startup before enabling analysis.
+Do not put the API key in GitHub or `README.md`. A Hugging Face Space cannot access Ollama running only on your local computer; the endpoint must be reachable from the Space. If `OLLAMA_HOST` is omitted on Hugging Face and `OLLAMA_API_KEY` is present, the app automatically uses `https://ollama.com`. The Space downloads the speech, OCR, and facial-expression models during startup before enabling analysis.
 
 At startup, the app verifies FFmpeg, Faster-Whisper, EasyOCR, the facial-expression model, Ollama, and Llama 3.2. It refuses to analyze a recording until all prerequisites and model downloads are ready. Llama 3.2 makes the Poor/Average/Good/Excellent judgment and separately reports teacher tone, mood cues, responsiveness, and children's visible expression cues. Facial expressions are only weak evidence of mood; the app reports uncertainty and must not be treated as a reliable assessment of a child's internal emotional state.
 

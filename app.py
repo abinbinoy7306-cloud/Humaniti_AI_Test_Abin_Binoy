@@ -52,6 +52,17 @@ LABELS = ["Poor", "Average", "Good", "Excellent"]
 RUNTIME: dict[str, Any] = {"ready": False, "errors": [], "whisper_model": None, "ocr_reader": None, "emotion_model": None}
 
 
+def ollama_host() -> str:
+    """Choose a reachable Ollama endpoint for local and Hugging Face runs."""
+    configured = os.getenv("OLLAMA_HOST", "").strip()
+    api_key = os.getenv("OLLAMA_API_KEY", "").strip()
+    on_huggingface = bool(os.getenv("SPACE_ID"))
+    local_hosts = {"", "http://127.0.0.1:11434", "http://localhost:11434"}
+    if on_huggingface and api_key and configured.rstrip("/") in local_hosts:
+        return "https://ollama.com"
+    return (configured or "http://127.0.0.1:11434").rstrip("/")
+
+
 def ffmpeg_command() -> str | None:
     """Find FFmpeg even when winget installed it but the parent shell has stale PATH."""
     found = shutil.which("ffmpeg")
@@ -278,7 +289,7 @@ def preflight() -> tuple[bool, list[str]]:
         emotion_model = pipeline("image-classification", model=os.getenv("EMOTION_MODEL", "dima806/facial_emotions_image_detection"), device=-1)
     except Exception as exc:
         errors.append(f"Facial-emotion model is not ready: {exc}")
-    host = os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434").rstrip("/")
+    host = ollama_host()
     try:
         headers = {}
         api_key = os.getenv("OLLAMA_API_KEY", "").strip()
@@ -386,7 +397,7 @@ Transcript excerpt: {transcript[:5000]}
 OCR snippets: {json.dumps(ocr_text[:20])}
 Make the judgment from the evidence above. Cite concrete measurements or transcript observations in the rationale. If evidence is missing, ambiguous, or conflicting, lower the score and confidence rather than guessing or defaulting to Excellent."""
         payload = json.dumps({"model": os.getenv("OLLAMA_MODEL", "llama3.2"), "prompt": prompt, "stream": False, "format": response_schema, "options": {"temperature": 0, "seed": 42, "num_ctx": 8192}}).encode()
-        host = os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434").rstrip("/")
+        host = ollama_host()
         headers = {"Content-Type": "application/json"}
         api_key = os.getenv("OLLAMA_API_KEY", "").strip()
         if api_key:
