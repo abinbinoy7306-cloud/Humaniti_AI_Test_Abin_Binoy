@@ -5,6 +5,7 @@ colorFrom: blue
 colorTo: indigo
 sdk: gradio
 sdk_version: 6.30.0
+python_version: '3.12'
 app_file: app.py
 pinned: false
 ---
@@ -63,3 +64,5 @@ The app extracts dialogue, voice activity, audio level, representative frames, a
 ## Data handling
 
 Recordings are processed in a temporary local directory and are not committed or uploaded by this app.
+
+Space configuration reference: https://huggingface.co/docs/hub/spaces-config-reference
