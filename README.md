@@ -15,8 +15,6 @@ pinned: false
 
 Class quality assessor is an local Gradio prototype app. It accepts an uploaded class recording or a direct HTTP(S) video URL, extracts audio and representative frames, measures speech activity and audio level, optionally transcribes speech with Faster-Whisper, optionally reads slide text with EasyOCR, and returns an inspectable Poor/Average/Good/Excellent classification.
 
-This Space is intended to run on CPU Basic. The judge uses the configured external Ollama endpoint, so the app does not require a module-level `@spaces.GPU` function and should not be configured as a ZeroGPU Space.
-
 ## Run
 
 1. Install FFmpeg and add it to `PATH`.
