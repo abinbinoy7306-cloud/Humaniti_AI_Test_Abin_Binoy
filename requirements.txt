@@ -1,0 +1,14 @@
+gradio>=4.0
+numpy>=1.24
+python-dotenv>=1.0
+pandas>=2.0
+opencv-python>=4.8,<5
+opencv-python-headless>=4.8,<5
+librosa>=0.10
+faster-whisper>=1.0
+av<19
+easyocr>=1.7
+silero-vad>=5.1
+transformers>=4.40
+Pillow>=10.0
+gdown>=5.2

@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+*.pyc
+*.wav
+frames/
+.env
+.gradio_tmp/
